@@ -1,0 +1,22 @@
+{
+  "name": "flexVertically-layout",
+  "displayName": "Flex Vertical Layout",
+  "version": "1.0.0",
+  "type": "layout",
+  "entry": "index.js",
+  "capabilities": ["mount", "update", "unmount"],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "gap": {
+        "type": "string",
+        "default": "0"
+      },
+      "alignItems": {
+        "type": "string",
+        "default": "stretch"
+      }
+    },
+    "additionalProperties": false
+  }
+}

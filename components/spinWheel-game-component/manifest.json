@@ -1,0 +1,26 @@
+{
+  "name": "spinWheel-game-component",
+  "displayName": "Spin Wheel Game",
+  "version": "1.0.0",
+  "type": "component",
+  "entry": "index.js",
+  "capabilities": ["mount", "update", "unmount"],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      },
+      "selectedIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      }
+    },
+    "additionalProperties": false
+  }
+}

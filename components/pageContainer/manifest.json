@@ -1,0 +1,22 @@
+{
+  "name": "pageContainer",
+  "displayName": "Page Container",
+  "version": "1.0.0",
+  "type": "pageContainer",
+  "entry": "index.js",
+  "capabilities": ["mount", "update", "unmount"],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "backgroundColor": {
+        "type": "string",
+        "default": "transparent"
+      },
+      "padding": {
+        "type": "string",
+        "default": "0"
+      }
+    },
+    "additionalProperties": false
+  }
+}
