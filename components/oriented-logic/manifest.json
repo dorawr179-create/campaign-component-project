@@ -1,0 +1,19 @@
+{
+  "name": "oriented-logic",
+  "displayName": "Oriented Logic",
+  "version": "1.0.0",
+  "type": "logic",
+  "entry": "index.js",
+  "capabilities": ["mount", "update", "unmount"],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "direction": {
+        "type": "string",
+        "enum": ["up", "down", "left", "right"],
+        "default": "up"
+      }
+    },
+    "additionalProperties": false
+  }
+}
