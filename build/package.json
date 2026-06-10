@@ -1,0 +1,10 @@
+{
+  "name": "@campaign-components/build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "esbuild-component.mjs",
+  "dependencies": {
+    "esbuild": "0.24.2"
+  }
+}
