@@ -1,22 +1,19 @@
 {
   "name": "flexVertically-layout",
-  "displayName": "Flex Vertical Layout",
-  "version": "1.0.0",
+  "displayName": "Vertical Layout",
   "type": "layout",
   "entry": "index.js",
-  "capabilities": ["mount", "update", "unmount"],
-  "schema": {
-    "type": "object",
-    "properties": {
-      "gap": {
-        "type": "string",
-        "default": "0"
-      },
-      "alignItems": {
-        "type": "string",
-        "default": "stretch"
-      }
-    },
-    "additionalProperties": false
+  "runtimeApiVersion": 1,
+  "capabilities": { "render": true, "propertyForm": true, "validate": false },
+  "propertySchema": {
+    "fields": [
+      { "key": "gap", "label": "Gap", "control": "number", "min": 0, "max": 64 },
+      { "key": "align", "label": "Align", "control": "select",
+        "options": [
+          { "label": "Start", "value": "flex-start" },
+          { "label": "Center", "value": "center" },
+          { "label": "End", "value": "flex-end" }
+        ] }
+    ]
   }
 }
