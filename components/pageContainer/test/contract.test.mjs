@@ -2,15 +2,16 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("build output exposes the component runtime contract", async () => {
+test("build output satisfies the RN capability contract", async () => {
   const manifest = JSON.parse(await readFile("dist/manifest.json", "utf8"));
-  const component = await import("../dist/index.js");
-
   assert.equal(manifest.name, "pageContainer");
   assert.equal(manifest.type, "pageContainer");
   assert.equal(manifest.entry, "index.js");
-  assert.deepEqual(manifest.capabilities, ["mount", "update", "unmount"]);
-  assert.equal(typeof component.mount, "function");
-  assert.equal(typeof component.update, "function");
-  assert.equal(typeof component.unmount, "function");
+  assert.equal(manifest.runtimeApiVersion, 1);
+  assert.equal(manifest.capabilities.render, true);
+
+  const source = await readFile("dist/index.js", "utf8");
+  // react / react-native must be externalized (imported, not bundled).
+  assert.match(source, /from\s*["']react-native["']/);
+  assert.match(source, /from\s*["']@campaign\/component-sdk["']/);
 });
