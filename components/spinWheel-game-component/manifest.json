@@ -1,26 +1,14 @@
 {
   "name": "spinWheel-game-component",
   "displayName": "Spin Wheel Game",
-  "version": "1.0.0",
   "type": "component",
   "entry": "index.js",
-  "capabilities": ["mount", "update", "unmount"],
-  "schema": {
-    "type": "object",
-    "properties": {
-      "labels": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        },
-        "default": []
-      },
-      "selectedIndex": {
-        "type": "integer",
-        "minimum": 0,
-        "default": 0
-      }
-    },
-    "additionalProperties": false
+  "runtimeApiVersion": 1,
+  "capabilities": { "render": true, "propertyForm": true, "validate": true },
+  "propertySchema": {
+    "fields": [
+      { "key": "poolId", "label": "Prize Pool ID", "control": "text", "required": true },
+      { "key": "buttonText", "label": "Button Text", "control": "text", "required": true }
+    ]
   }
 }
