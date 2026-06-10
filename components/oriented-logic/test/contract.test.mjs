@@ -2,15 +2,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("build output exposes the component runtime contract", async () => {
+test("oriented-logic exposes render + validate capabilities", async () => {
   const manifest = JSON.parse(await readFile("dist/manifest.json", "utf8"));
-  const component = await import("../dist/index.js");
-
-  assert.equal(manifest.name, "oriented-logic");
   assert.equal(manifest.type, "logic");
-  assert.equal(manifest.entry, "index.js");
-  assert.deepEqual(manifest.capabilities, ["mount", "update", "unmount"]);
-  assert.equal(typeof component.mount, "function");
-  assert.equal(typeof component.update, "function");
-  assert.equal(typeof component.unmount, "function");
+  assert.equal(manifest.capabilities.validate, true);
+
+  const mod = await import("../dist/index.js");
+  assert.equal(typeof mod.default, "function");
+  assert.equal(typeof mod.validateProperties, "function");
+  assert.deepEqual(mod.validateProperties({ condition: "always" }), []);
+  assert.equal(mod.validateProperties({ condition: "bogus" }).length, 1);
 });

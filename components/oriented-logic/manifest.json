@@ -1,19 +1,18 @@
 {
   "name": "oriented-logic",
   "displayName": "Oriented Logic",
-  "version": "1.0.0",
   "type": "logic",
   "entry": "index.js",
-  "capabilities": ["mount", "update", "unmount"],
-  "schema": {
-    "type": "object",
-    "properties": {
-      "direction": {
-        "type": "string",
-        "enum": ["up", "down", "left", "right"],
-        "default": "up"
-      }
-    },
-    "additionalProperties": false
+  "runtimeApiVersion": 1,
+  "capabilities": { "render": true, "propertyForm": true, "validate": true },
+  "propertySchema": {
+    "fields": [
+      { "key": "condition", "label": "Show When", "control": "select", "required": true,
+        "options": [
+          { "label": "Logged In", "value": "loggedIn" },
+          { "label": "Always", "value": "always" }
+        ] },
+      { "key": "fallbackText", "label": "Fallback Text", "control": "text" }
+    ]
   }
 }
