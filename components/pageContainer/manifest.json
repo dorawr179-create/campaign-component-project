@@ -4,19 +4,16 @@
   "version": "1.0.0",
   "type": "pageContainer",
   "entry": "index.js",
-  "capabilities": ["mount", "update", "unmount"],
-  "schema": {
-    "type": "object",
-    "properties": {
-      "backgroundColor": {
-        "type": "string",
-        "default": "transparent"
-      },
-      "padding": {
-        "type": "string",
-        "default": "0"
-      }
-    },
-    "additionalProperties": false
+  "runtimeApiVersion": 1,
+  "capabilities": { "render": true, "propertyForm": true, "validate": false },
+  "propertySchema": {
+    "fields": [
+      { "key": "title", "label": "页面标题", "control": "text", "required": true },
+      { "key": "backgroundColor", "label": "Background", "control": "select",
+        "options": [
+          { "label": "White", "value": "#ffffff" },
+          { "label": "Light Gray", "value": "#f5f5f5" }
+        ] }
+    ]
   }
 }
