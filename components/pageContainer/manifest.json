@@ -7,6 +7,7 @@
   "capabilities": { "render": true, "propertyForm": true, "validate": false },
   "propertySchema": {
     "fields": [
+      { "key": "title", "label": "页面标题", "control": "text", "required": true },
       { "key": "backgroundColor", "label": "Background", "control": "select",
         "options": [
           { "label": "White", "value": "#ffffff" },
