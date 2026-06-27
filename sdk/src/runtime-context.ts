@@ -14,7 +14,7 @@ export interface DrawInput {
 }
 
 export interface DrawResult {
-  prizeId: string | null;
+  prizeId: number | null;
   [key: string]: unknown;
 }
 
