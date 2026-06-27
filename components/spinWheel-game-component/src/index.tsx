@@ -36,7 +36,13 @@ export default function SpinWheel({ poolId, buttonText, prizes }: SpinWheelProps
     setSpinning(true);
     setModalVisible(false);
 
-    const draw = await services.lottery.draw({ poolId });
+    let draw: { prizeId: string | null };
+    try {
+      draw = await services.lottery.draw({ poolId });
+    } catch {
+      setSpinning(false);
+      return;
+    }
     const found = prizes.findIndex((p) => p.id === draw.prizeId);
     const wonName = found >= 0 ? prizes[found].name : draw.prizeId ?? "no-prize";
     const landIndex =
