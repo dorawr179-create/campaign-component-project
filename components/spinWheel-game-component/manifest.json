@@ -8,7 +8,28 @@
   "propertySchema": {
     "fields": [
       { "key": "poolId", "label": "Prize Pool ID", "control": "text", "required": true },
-      { "key": "buttonText", "label": "Button Text", "control": "text", "required": true }
+      { "key": "buttonText", "label": "Button Text", "control": "text", "required": true },
+      {
+        "key": "prizes",
+        "label": "Prizes",
+        "control": "list",
+        "itemFields": [
+          { "key": "id", "label": "ID", "control": "text" },
+          { "key": "name", "label": "Name", "control": "text" },
+          { "key": "emoji", "label": "Emoji", "control": "text" },
+          { "key": "color", "label": "Color", "control": "text" }
+        ],
+        "default": [
+          { "id": "A", "name": "Prize A", "emoji": "🎁", "color": "#FDE68A" },
+          { "id": "B", "name": "Prize B", "emoji": "🎉", "color": "#FCA5A5" },
+          { "id": "C", "name": "Prize C", "emoji": "🍀", "color": "#A7F3D0" },
+          { "id": "D", "name": "Prize D", "emoji": "⭐", "color": "#93C5FD" },
+          { "id": "E", "name": "Prize E", "emoji": "💎", "color": "#C4B5FD" },
+          { "id": "F", "name": "Prize F", "emoji": "🍬", "color": "#F9A8D4" },
+          { "id": "G", "name": "Prize G", "emoji": "🏆", "color": "#FCD34D" },
+          { "id": "H", "name": "Prize H", "emoji": "🎈", "color": "#67E8F9" }
+        ]
+      }
     ]
   }
 }

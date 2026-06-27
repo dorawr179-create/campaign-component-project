@@ -3,9 +3,17 @@ import { View, Text, Pressable, StyleSheet } from "react-native";
 import { useRuntimeContext, error } from "@campaign/component-sdk";
 import type { PropertyError } from "@campaign/component-sdk";
 
+export interface Prize {
+  id: string;
+  name: string;
+  emoji: string;
+  color: string;
+}
+
 export interface SpinWheelProps {
   poolId: string;
   buttonText: string;
+  prizes: Prize[];
 }
 
 export default function SpinWheel({ poolId, buttonText }: SpinWheelProps) {
@@ -44,6 +52,9 @@ export function validateProperties(props: SpinWheelProps): PropertyError[] {
   const errors: PropertyError[] = [];
   if (!props.poolId) errors.push(error("poolId", "poolId is required"));
   if (!props.buttonText) errors.push(error("buttonText", "buttonText is required"));
+  if (!Array.isArray(props.prizes) || props.prizes.length === 0) {
+    errors.push(error("prizes", "prizes must be a non-empty array"));
+  }
   return errors;
 }
 
