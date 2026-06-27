@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, Text, Image, Pressable, StyleSheet } from "react-native";
 import { useRuntimeContext, error } from "@campaign/component-sdk";
 import type { PropertyError } from "@campaign/component-sdk";
 
 export interface Prize {
   id: string;
   name: string;
-  emoji: string;
+  image: string;
   color: string;
 }
 
@@ -20,6 +20,7 @@ export interface SpinWheelProps {
 //   0 1 2
 //   7 C 3
 //   6 5 4
+// A prize's id (1..8) selects its perimeter slot: slot = id - 1.
 const SLOT_PERIMETER = [0, 1, 2, 7, -1, 3, 6, 5, 4];
 
 export default function SpinWheel({ poolId, buttonText, prizes }: SpinWheelProps) {
@@ -29,47 +30,48 @@ export default function SpinWheel({ poolId, buttonText, prizes }: SpinWheelProps
   const [resultName, setResultName] = useState<string | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
 
-  const perimeterCount = Math.min(8, prizes.length);
+  const prizeAt = (perim: number) => prizes.find((p) => Number(p.id) === perim + 1);
 
   async function onSpin() {
-    if (spinning || perimeterCount === 0) return;
+    if (spinning) return;
     setSpinning(true);
     setModalVisible(false);
 
-    let draw: { prizeId: string | null };
+    let draw;
     try {
       draw = await services.lottery.draw({ poolId });
     } catch {
       setSpinning(false);
       return;
     }
-    const found = prizes.findIndex((p) => p.id === draw.prizeId);
-    const wonName = found >= 0 ? prizes[found].name : draw.prizeId ?? "no-prize";
-    const landIndex =
-      found >= 0 && found < perimeterCount
-        ? found
-        : Math.floor(Math.random() * perimeterCount);
-    const totalSteps = perimeterCount * 3 + landIndex;
 
-    // Schedule every animation step upfront at its absolute offset so that a
-    // single timer-tick call (e.g. t.mock.timers.tick in tests) fires them all
-    // without requiring nested-setTimeout support.
+    const wonId = draw.prizeId;
+    const won = prizes.find((p) => Number(p.id) === wonId);
+    const wonName = won ? won.name : wonId == null ? "no-prize" : String(wonId);
+    const landPerim =
+      wonId != null && wonId >= 1 && wonId <= 8
+        ? wonId - 1
+        : Math.floor(Math.random() * 8);
+    const totalSteps = 8 * 3 + landPerim;
+
+    // Schedule every animation step upfront at its absolute offset so a single
+    // timer-tick (e.g. t.mock.timers.tick in tests) fires them all.
     let cumulativeDelay = 0;
     for (let step = 0; step <= totalSteps; step++) {
       const s = step;
       const delay = cumulativeDelay;
       setTimeout(() => {
-        setHighlight(s % perimeterCount);
+        setHighlight(s % 8);
         if (s >= totalSteps) {
           setResultName(wonName);
           setModalVisible(true);
           setSpinning(false);
-          services.track({ name: "spin", payload: { poolId, prizeId: draw.prizeId } });
+          services.track({ name: "spin", payload: { poolId, prizeId: wonId } });
         }
       }, delay);
       if (step < totalSteps) {
         const remaining = totalSteps - step;
-        cumulativeDelay += remaining <= perimeterCount ? 90 + (perimeterCount - remaining) * 35 : 80;
+        cumulativeDelay += remaining <= 8 ? 90 + (8 - remaining) * 35 : 80;
       }
     }
   }
@@ -95,7 +97,7 @@ export default function SpinWheel({ poolId, buttonText, prizes }: SpinWheelProps
                   </Pressable>
                 );
               }
-              const prize = prizes[perim];
+              const prize = prizeAt(perim);
               const lit = highlight === perim;
               return (
                 <View
@@ -107,7 +109,13 @@ export default function SpinWheel({ poolId, buttonText, prizes }: SpinWheelProps
                     lit ? styles.cellLit : null,
                   ]}
                 >
-                  <Text style={styles.cellEmoji}>{prize?.emoji ?? ""}</Text>
+                  {prize?.image ? (
+                    <Image
+                      testID={`prize-image-${prize.id}`}
+                      source={{ uri: prize.image }}
+                      style={styles.cellImage}
+                    />
+                  ) : null}
                   <Text style={styles.cellName}>{prize?.name ?? ""}</Text>
                 </View>
               );
@@ -162,7 +170,7 @@ const styles = StyleSheet.create({
     borderColor: "transparent",
   },
   cellLit: { borderColor: "#e63946", transform: [{ scale: 1.04 }] },
-  cellEmoji: { fontSize: 24 },
+  cellImage: { width: 40, height: 40, marginBottom: 2 },
   cellName: { fontSize: 12, color: "#0f172a", marginTop: 4 },
   centerCell: {
     width: 84,

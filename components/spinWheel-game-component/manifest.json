@@ -16,18 +16,18 @@
         "itemFields": [
           { "key": "id", "label": "ID", "control": "text" },
           { "key": "name", "label": "Name", "control": "text" },
-          { "key": "emoji", "label": "Emoji", "control": "text" },
+          { "key": "image", "label": "Image", "control": "text" },
           { "key": "color", "label": "Color", "control": "text" }
         ],
         "default": [
-          { "id": "A", "name": "Prize A", "emoji": "🎁", "color": "#FDE68A" },
-          { "id": "B", "name": "Prize B", "emoji": "🎉", "color": "#FCA5A5" },
-          { "id": "C", "name": "Prize C", "emoji": "🍀", "color": "#A7F3D0" },
-          { "id": "D", "name": "Prize D", "emoji": "⭐", "color": "#93C5FD" },
-          { "id": "E", "name": "Prize E", "emoji": "💎", "color": "#C4B5FD" },
-          { "id": "F", "name": "Prize F", "emoji": "🍬", "color": "#F9A8D4" },
-          { "id": "G", "name": "Prize G", "emoji": "🏆", "color": "#FCD34D" },
-          { "id": "H", "name": "Prize H", "emoji": "🎈", "color": "#67E8F9" }
+          { "id": "1", "name": "Prize A", "image": "", "color": "#FDE68A" },
+          { "id": "2", "name": "Prize B", "image": "", "color": "#FCA5A5" },
+          { "id": "3", "name": "Prize C", "image": "", "color": "#A7F3D0" },
+          { "id": "4", "name": "Prize D", "image": "", "color": "#93C5FD" },
+          { "id": "5", "name": "Prize E", "image": "", "color": "#C4B5FD" },
+          { "id": "6", "name": "Prize F", "image": "", "color": "#F9A8D4" },
+          { "id": "7", "name": "Prize G", "image": "", "color": "#FCD34D" },
+          { "id": "8", "name": "Prize H", "image": "", "color": "#67E8F9" }
         ]
       }
     ]
