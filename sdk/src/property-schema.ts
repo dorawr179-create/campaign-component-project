@@ -3,7 +3,8 @@ export type ControlType =
   | "textarea"
   | "number"
   | "select"
-  | "switch";
+  | "switch"
+  | "list";
 
 export interface SelectOption {
   label: string;
@@ -19,6 +20,8 @@ export interface PropertyField {
   min?: number;
   max?: number;
   pattern?: string;
+  itemFields?: PropertyField[]; // for `list`: the sub-fields of each row
+  default?: unknown; // optional default value (used by `list`)
 }
 
 export interface PropertySchema {
@@ -31,4 +34,5 @@ export const SUPPORTED_CONTROLS: ControlType[] = [
   "number",
   "select",
   "switch",
+  "list",
 ];

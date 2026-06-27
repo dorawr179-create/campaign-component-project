@@ -41,3 +41,21 @@ test("assertManifest rejects an unknown field control", () => {
     /unsupported control: color/,
   );
 });
+
+test("assertManifest accepts the list control", () => {
+  assert.doesNotThrow(() =>
+    assertManifest({
+      ...valid,
+      propertySchema: {
+        fields: [
+          {
+            key: "prizes",
+            label: "Prizes",
+            control: "list",
+            itemFields: [{ key: "name", label: "Name", control: "text" }],
+          },
+        ],
+      },
+    }),
+  );
+});
