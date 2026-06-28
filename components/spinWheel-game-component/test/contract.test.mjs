@@ -2,35 +2,38 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("manifest exposes id/name/image/color prize fields and validates", async () => {
+test("manifest exposes rewardActivityId/buttonText/cells(rewardCells) and validates", async () => {
   const manifest = JSON.parse(await readFile("dist/manifest.json", "utf8"));
   assert.equal(manifest.type, "component");
   assert.equal(manifest.capabilities.validate, true);
 
-  const prizes = manifest.propertySchema.fields.find((f) => f.key === "prizes");
-  assert.equal(prizes.control, "list");
+  const fields = manifest.propertySchema.fields;
+  const raField = fields.find((f) => f.key === "rewardActivityId");
+  assert.equal(raField.control, "text");
+  assert.equal(raField.required, true);
+
+  const btnField = fields.find((f) => f.key === "buttonText");
+  assert.equal(btnField.control, "text");
+  assert.equal(btnField.required, true);
+
+  const cellsField = fields.find((f) => f.key === "cells");
+  assert.equal(cellsField.control, "rewardCells");
   assert.deepEqual(
-    prizes.itemFields.map((f) => f.key),
-    ["id", "name", "image", "color"],
+    cellsField.itemFields.map((f) => f.key),
+    ["image", "color", "label"],
   );
-  assert.equal(prizes.default.length, 8);
-  assert.deepEqual(
-    prizes.default.map((p) => p.id),
-    ["1", "2", "3", "4", "5", "6", "7", "8"],
-  );
+  assert.deepEqual(cellsField.default, []);
 
   const mod = await import("../dist/index.js");
   assert.equal(typeof mod.default, "function");
+
+  // rewardActivityId + buttonText are required; cells is not validated
   assert.equal(
-    mod.validateProperties({ poolId: "", buttonText: "", prizes: [] }).length,
-    3,
+    mod.validateProperties({ rewardActivityId: "", buttonText: "", cells: [] }).length,
+    2,
   );
   assert.deepEqual(
-    mod.validateProperties({
-      poolId: "p1",
-      buttonText: "Go",
-      prizes: [{ id: "1", name: "Prize A", image: "", color: "#fff" }],
-    }),
+    mod.validateProperties({ rewardActivityId: "ra-1", buttonText: "Go", cells: [] }),
     [],
   );
 });
