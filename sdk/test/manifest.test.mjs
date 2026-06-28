@@ -59,3 +59,25 @@ test("assertManifest accepts the list control", () => {
     }),
   );
 });
+
+test("assertManifest accepts the rewardCells control with itemFields", () => {
+  assert.doesNotThrow(() =>
+    assertManifest({
+      ...valid,
+      propertySchema: {
+        fields: [
+          {
+            key: "cells",
+            label: "Reward Cells",
+            control: "rewardCells",
+            itemFields: [
+              { key: "id", label: "ID", control: "number" },
+              { key: "name", label: "Name", control: "text" },
+              { key: "image", label: "Image", control: "text" },
+            ],
+          },
+        ],
+      },
+    }),
+  );
+});

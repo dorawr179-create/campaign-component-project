@@ -4,7 +4,8 @@ export type ControlType =
   | "number"
   | "select"
   | "switch"
-  | "list";
+  | "list"
+  | "rewardCells";
 
 export interface SelectOption {
   label: string;
@@ -35,4 +36,5 @@ export const SUPPORTED_CONTROLS: ControlType[] = [
   "select",
   "switch",
   "list",
+  "rewardCells",
 ];
