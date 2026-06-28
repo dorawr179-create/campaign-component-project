@@ -8,16 +8,6 @@ export interface Identity {
   displayName?: string;
 }
 
-export interface DrawInput {
-  poolId: string;
-  [key: string]: unknown;
-}
-
-export interface DrawResult {
-  prizeId: number | null;
-  [key: string]: unknown;
-}
-
 export interface NavigateTarget {
   type: "activity" | "external";
   target: string;
@@ -30,7 +20,7 @@ export interface TrackEvent {
 
 export interface RuntimeServices {
   identity(): Promise<Identity>;
-  lottery: { draw(input: DrawInput): Promise<DrawResult> };
+  request<T>(path: string, init?: RequestInit): Promise<T>;
   navigate(target: NavigateTarget): void;
   track(event: TrackEvent): void;
 }

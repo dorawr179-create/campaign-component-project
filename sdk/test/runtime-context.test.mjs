@@ -45,3 +45,27 @@ test("useRuntimeContext throws when no provider is present", () => {
     /useRuntimeContext must be used within a RuntimeContextProvider/,
   );
 });
+
+test("context exposes a generic request transport", () => {
+  let seen;
+  function Probe() {
+    seen = useRuntimeContext().services.request;
+    return null;
+  }
+  const services = {
+    identity: async () => ({ userId: "u" }),
+    request: async () => ({ ok: true }),
+    navigate: () => {},
+    track: () => {},
+  };
+  act(() => {
+    TestRenderer.create(
+      React.createElement(
+        RuntimeContextProvider,
+        { value: { mode: "runtime", services, childInstanceIds: [], renderChild: () => null } },
+        React.createElement(Probe),
+      ),
+    );
+  });
+  assert.equal(typeof seen, "function");
+});
